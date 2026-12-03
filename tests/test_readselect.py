@@ -1,5 +1,5 @@
-from whatshap.readselect import readselection
-from whatshap.testhelpers import string_to_readset
+from shibahap.readselect import readselection
+from shibahap.testhelpers import string_to_readset
 
 
 def test_selection():

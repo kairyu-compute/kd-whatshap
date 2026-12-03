@@ -1,5 +1,6 @@
 build/
 venv*/
+.venv*/
 *.pyc
 *~
 .*.kate-swp
@@ -11,10 +12,12 @@ MANIFEST
 raw/
 doc/_build
 dist/
-whatshap.egg-info/
+shibahap.egg-info/
+shibahap/*.cpp
+shibahap/polyphase/*.cpp
 .tox
 .idea
 /.pytest_cache
 .eggs/
-whatshap/_version.py
 .hypothesis/
+target/

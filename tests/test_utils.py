@@ -1,7 +1,7 @@
 import os.path
 
 from pytest import raises
-from whatshap.utils import (
+from shibahap.utils import (
     detect_file_format,
     IndexedFasta,
     FastaNotIndexedError,

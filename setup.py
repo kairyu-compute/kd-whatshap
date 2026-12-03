@@ -2,6 +2,7 @@ from setuptools import setup, Extension
 from distutils.sysconfig import customize_compiler
 import Cython.Build
 from Cython.Build import cythonize
+from setuptools_rust import Binding, RustExtension
 
 
 def CppExtension(name, sources):
@@ -17,9 +18,9 @@ def CppExtension(name, sources):
 
 extensions = [
     CppExtension(
-        "whatshap.core",
+        "shibahap.core",
         sources=[
-            "whatshap/core.pyx",
+            "shibahap/core.pyx",
             "src/pedigree.cpp",
             "src/pedigreedptable.cpp",
             "src/pedigreecolumncostcomputer.cpp",
@@ -52,9 +53,9 @@ extensions = [
         ],
     ),
     CppExtension(
-        "whatshap.polyphase.solver",
+        "shibahap.polyphase.solver",
         sources=[
-            "whatshap/polyphase/solver.pyx",
+            "shibahap/polyphase/solver.pyx",
             "src/polyphase/allelematrix.cpp",
             "src/polyphase/clustereditingsolution.cpp",
             "src/polyphase/clustereditingsolver.cpp",
@@ -69,10 +70,10 @@ extensions = [
             "src/polyphase/tupleconverter.cpp",
         ],
     ),
-    CppExtension("whatshap.readselect", sources=["whatshap/readselect.pyx"]),
-    CppExtension("whatshap.priorityqueue", sources=["whatshap/priorityqueue.pyx"]),
-    CppExtension("whatshap.align", sources=["whatshap/align.pyx"]),
-    CppExtension("whatshap._variants", sources=["whatshap/_variants.pyx"]),
+    CppExtension("shibahap.readselect", sources=["shibahap/readselect.pyx"]),
+    CppExtension("shibahap.priorityqueue", sources=["shibahap/priorityqueue.pyx"]),
+    CppExtension("shibahap.align", sources=["shibahap/align.pyx"]),
+    CppExtension("shibahap._variants", sources=["shibahap/_variants.pyx"]),
 ]
 
 
@@ -92,7 +93,19 @@ class BuildExt(Cython.Build.build_ext):
         super().build_extensions()
 
 
+rust_extensions = [
+    RustExtension(
+        "shibahap._rust_core",
+        path="crates/shibahap-core/Cargo.toml",
+        binding=Binding.PyO3,
+        py_limited_api=True,
+        features=["extension-module"],
+    )
+]
+
+
 setup(
     cmdclass={"build_ext": BuildExt},
     ext_modules=cythonize(extensions),
+    rust_extensions=rust_extensions,
 )

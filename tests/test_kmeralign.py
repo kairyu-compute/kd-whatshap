@@ -2,8 +2,8 @@
 Tests for kmer-alignment performed by kmerald
 """
 
-from whatshap.align import enumerate_all_kmers
-from whatshap.align import kmer_align
+from shibahap.align import enumerate_all_kmers
+from shibahap.align import kmer_align
 
 
 non_enumerable = [b"", b"A", b"AC", b"ATCGC", b"NNNNNNNNNNN", b"BANANA", b"MISSISSIPPI"]

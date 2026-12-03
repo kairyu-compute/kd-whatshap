@@ -1,12 +1,12 @@
 import math
-from whatshap.core import (
+from shibahap.core import (
     ReadSet,
     Pedigree,
     NumericSampleIds,
     PhredGenotypeLikelihoods,
     GenotypeDPTable,
 )
-from whatshap.testhelpers import (
+from shibahap.testhelpers import (
     string_to_readset,
     canonic_index_to_biallelic_gt,
     canonic_index_list_to_biallelic_gt_list,

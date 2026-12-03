@@ -2,8 +2,8 @@
 Test ReadScoring
 """
 
-from whatshap.core import Read, ReadSet
-from whatshap.polyphase.solver import AlleleMatrix, scoreReadset
+from shibahap.core import Read, ReadSet
+from shibahap.polyphase.solver import AlleleMatrix, scoreReadset
 
 
 def test_readscoring_toy():

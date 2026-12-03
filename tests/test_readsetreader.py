@@ -1,9 +1,9 @@
 import pytest
 
-from whatshap.core import Read, Variant, NumericSampleIds
-from whatshap.variants import merge_two_reads, merge_reads
-from whatshap.cli import PhasedInputReader
-from whatshap.vcf import VcfReader
+from shibahap.core import Read, Variant, NumericSampleIds
+from shibahap.variants import merge_two_reads, merge_reads
+from shibahap.cli import PhasedInputReader
+from shibahap.vcf import VcfReader
 
 
 @pytest.mark.parametrize("merge", [merge_two_reads, merge_reads])

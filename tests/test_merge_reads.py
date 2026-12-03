@@ -1,5 +1,5 @@
-from whatshap.merge import ReadMerger
-from whatshap.testhelpers import string_to_readset
+from shibahap.merge import ReadMerger
+from shibahap.testhelpers import string_to_readset
 
 
 def assert_variants(reads, expected):

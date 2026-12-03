@@ -35,6 +35,14 @@ public:
 	  return size1;
 	}
 
+	T* data() {
+	  return v.data();
+	}
+
+	const T* data() const {
+	  return v.data();
+	}
+
 	void divide_entries_by(T val) {
 	  std::transform(v.begin(), v.end(), v.begin(),
                std::bind2nd(std::divides<T>(),val));

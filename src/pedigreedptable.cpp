@@ -5,8 +5,10 @@
 #include <array>
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 #include <vector>
 
+#include "graycodes.h"
 #include "pedigreecolumncostcomputer.h"
 #include "pedigreedptable.h"
 
@@ -196,9 +198,6 @@ void PedigreeDPTable::compute_column(size_t column_index, unique_ptr<vector<cons
 		current_input_column = input_column_iterator.get_next();
 	}
 
-	// reserve memory for the current DP column
-	Vector2D<unsigned int> dp_column(current_indexer->column_size(), transmission_configurations, 0);
-
 	// obtain previous projection column (which is assumed to have been already computed)
 	Vector2D<unsigned int>* previous_projection_column = nullptr;
 	if (column_index > 0) {
@@ -228,12 +227,154 @@ void PedigreeDPTable::compute_column(size_t column_index, unique_ptr<vector<cons
 		);
 	}
 
+	// Fast path for a single diploid sample (transmission_configurations == 1, 2 partitions).
+	// Maintains partition 0 ref/alt sums incrementally in Gray-code order without heap
+	// allocations or per-step vector iteration, preserving bit-identical tie-breaking.
+	if (pedigree->size() == 1 && transmission_configurations == 1 && !pedigree_partitions.empty()) {
+		const size_t n_col = current_input_column->size();
+		assert(n_col == current_indexer->get_read_ids()->size());
+		assert(n_col <= 32);
+
+		struct SingleAssign {
+			uint8_t a0;
+			uint8_t a1;
+			unsigned int cost;
+		};
+		std::array<SingleAssign, 4> assigns;
+		size_t n_assigns = 0;
+		const PedigreePartitions& pp0 = *pedigree_partitions[0];
+		const size_t p0 = pp0.haplotype_to_partition(0, 0);
+		const size_t p1 = pp0.haplotype_to_partition(0, 1);
+		for (unsigned int a_idx = 0; a_idx < 4; ++a_idx) {
+			unsigned int a0 = (a_idx >> p0) & 1u;
+			unsigned int a1 = (a_idx >> p1) & 1u;
+			Genotype genotype(vector<unsigned int>{a0, a1});
+			if (distrust_genotypes) {
+				const PhredGenotypeLikelihoods* gls = pedigree->get_genotype_likelihoods(0, column_index);
+				assert(gls != nullptr);
+				assigns[n_assigns++] = SingleAssign{
+					static_cast<uint8_t>(a0),
+					static_cast<uint8_t>(a1),
+					static_cast<unsigned int>(gls->get(genotype))
+				};
+			} else {
+				const Genotype* true_genotype = pedigree->get_genotype(0, column_index);
+				if (genotype == (*true_genotype)) {
+					assigns[n_assigns++] = SingleAssign{(uint8_t)a0, (uint8_t)a1, 0u};
+				}
+			}
+		}
+
+		uint8_t entry_kind[32];
+		unsigned int entry_phred[32];
+		int fwd_bit[32];
+		unsigned int total_ref = 0;
+		unsigned int total_alt = 0;
+		const vector<unsigned int>* fwd_mask_vec = current_indexer->get_forward_projection_mask();
+		for (size_t r = 0; r < n_col; ++r) {
+			const Entry& e = *(*current_input_column)[r];
+			unsigned int phred = e.get_phred_score();
+			entry_phred[r] = phred;
+			switch (e.get_allele_type()) {
+				case Entry::REF_ALLELE:
+					entry_kind[r] = 1;
+					total_ref += phred;
+					break;
+				case Entry::ALT_ALLELE:
+					entry_kind[r] = 2;
+					total_alt += phred;
+					break;
+				case Entry::BLANK:
+					entry_kind[r] = 0;
+					break;
+				default:
+					assert(false);
+			}
+			fwd_bit[r] = fwd_mask_vec ? static_cast<int>(fwd_mask_vec->at(r)) : -1;
+		}
+
+		const unsigned int bwd_width = current_indexer->get_backward_projection_width();
+		const unsigned int bwd_mask = (bwd_width >= 32) ? numeric_limits<unsigned int>::max() : ((1u << bwd_width) - 1u);
+		const unsigned int* prev_proj_ptr = (column_index > 0 && previous_projection_column != nullptr)
+			? previous_projection_column->data()
+			: nullptr;
+		unsigned int* cur_proj_ptr = current_projection_column ? current_projection_column->data() : nullptr;
+		unsigned int* idx_bt_ptr = index_backtrace_column ? index_backtrace_column->data() : nullptr;
+		unsigned int* trans_bt_ptr = transmission_backtrace_column ? transmission_backtrace_column->data() : nullptr;
+
+		unsigned int c0_ref = total_ref;
+		unsigned int c0_alt = total_alt;
+		unsigned int fwd_idx = 0;
+		GrayCodes gray(static_cast<int>(n_col));
+		while (gray.has_next()) {
+			int bit_changed = -1;
+			unsigned int gray_idx = gray.get_next(&bit_changed);
+			if (bit_changed >= 0) {
+				bool now_in_p0 = ((gray_idx >> bit_changed) & 1u) == 0;
+				unsigned int phred = entry_phred[bit_changed];
+				if (entry_kind[bit_changed] == 1) {
+					c0_ref = now_in_p0 ? (c0_ref + phred) : (c0_ref - phred);
+				} else if (entry_kind[bit_changed] == 2) {
+					c0_alt = now_in_p0 ? (c0_alt + phred) : (c0_alt - phred);
+				}
+				if (fwd_bit[bit_changed] >= 0) {
+					fwd_idx ^= (1u << fwd_bit[bit_changed]);
+				}
+			}
+			unsigned int c1_ref = total_ref - c0_ref;
+			unsigned int c1_alt = total_alt - c0_alt;
+			unsigned int best_cost = numeric_limits<unsigned int>::max();
+			for (size_t k = 0; k < n_assigns; ++k) {
+				const SingleAssign& a = assigns[k];
+				unsigned int cost = a.cost + (a.a0 ? c0_ref : c0_alt) + (a.a1 ? c1_ref : c1_alt);
+				if (cost < best_cost) {
+					best_cost = cost;
+				}
+			}
+			if (best_cost == numeric_limits<unsigned int>::max()) {
+				throw std::runtime_error("Error: Mendelian conflict");
+			}
+			unsigned int val = best_cost;
+			if (prev_proj_ptr != nullptr) {
+				unsigned int prev_cost = prev_proj_ptr[gray_idx & bwd_mask];
+				if (prev_cost < numeric_limits<unsigned int>::max()) {
+					val = best_cost + prev_cost;
+				} else {
+					val = numeric_limits<unsigned int>::max();
+				}
+			}
+			if (cur_proj_ptr == nullptr) {
+				if (val < optimal_score) {
+					optimal_score = val;
+					optimal_score_index = gray_idx;
+					optimal_transmission_value = 0;
+					previous_transmission_value = 0;
+				}
+			} else {
+				if (val < cur_proj_ptr[fwd_idx]) {
+					cur_proj_ptr[fwd_idx] = val;
+					idx_bt_ptr[fwd_idx] = gray_idx;
+					trans_bt_ptr[fwd_idx] = 0;
+				}
+			}
+		}
+		if (current_projection_column != 0) {
+			index_backtrace_table[column_index] = index_backtrace_column;
+			transmission_backtrace_table[column_index] = transmission_backtrace_column;
+			projection_column_table[column_index] = current_projection_column;
+		}
+		return;
+	}
+
 	// create column cost computers
 	vector<PedigreeColumnCostComputer> cost_computers;
 	cost_computers.reserve(transmission_configurations);
 	for(unsigned int i = 0; i < transmission_configurations; ++i) {
 		cost_computers.emplace_back(*current_input_column, column_index, read_sources, pedigree, *pedigree_partitions[i], distrust_genotypes);
 	}
+
+	vector<unsigned int> cur_dp(transmission_configurations);
+	vector<unsigned int> min_recomb_index(transmission_configurations);
 
 	// iterate over all bipartitions
 	unique_ptr<ColumnIndexingIterator> iterator = current_indexer->get_iterator();
@@ -255,11 +396,7 @@ void PedigreeDPTable::compute_column(size_t column_index, unique_ptr<vector<cons
 		if (column_index > 0) {
 			backward_projection_index = iterator->get_backward_projection();
 		}
-		// Determine index in the current DP column to be written
-		size_t current_index = iterator->get_index();
-
 		// Compute aggregate cost based on cost in previous and cost in current column
-		vector<unsigned int> min_recomb_index(transmission_configurations);
 		bool found_valid_transmission_vector = false;
 		for (size_t i = 0; i < transmission_configurations; ++i) {
 			// Compute cost incurred by current cell of DP table
@@ -295,7 +432,7 @@ void PedigreeDPTable::compute_column(size_t column_index, unique_ptr<vector<cons
 					min_index = j;
 				}
 			}
-			dp_column.set(current_index, i, min);
+			cur_dp[i] = min;
 			min_recomb_index[i] = min_index;
 		}
 		if (!found_valid_transmission_vector) {
@@ -306,8 +443,8 @@ void PedigreeDPTable::compute_column(size_t column_index, unique_ptr<vector<cons
 		if (current_projection_column == 0) {
 			// update running optimal score index
 			for (size_t i = 0; i < transmission_configurations; ++i) {
-				if (dp_column.at(current_index, i) < optimal_score) {
-					optimal_score = dp_column.at(current_index, i);
+				if (cur_dp[i] < optimal_score) {
+					optimal_score = cur_dp[i];
 					optimal_score_index = iterator->get_index();
 					optimal_transmission_value = i;
 					previous_transmission_value = min_recomb_index[i];
@@ -317,8 +454,8 @@ void PedigreeDPTable::compute_column(size_t column_index, unique_ptr<vector<cons
 			unsigned int forward_index = iterator->get_forward_projection();
 			unsigned int it_idx = iterator->get_index();
 			for (unsigned int i = 0; i < transmission_configurations; ++i) {
-				if (dp_column.at(current_index, i) < current_projection_column->at(forward_index,i)) {
-					current_projection_column->set(forward_index, i, dp_column.at(current_index, i));
+				if (cur_dp[i] < current_projection_column->at(forward_index,i)) {
+					current_projection_column->set(forward_index, i, cur_dp[i]);
 					index_backtrace_column->set(forward_index, i, it_idx);
 					transmission_backtrace_column->set(forward_index,i, min_recomb_index[i]);
 				}

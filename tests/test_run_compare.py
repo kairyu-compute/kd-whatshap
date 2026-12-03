@@ -3,7 +3,7 @@ Tests for 'whatshap compare'
 """
 
 from collections import namedtuple
-from whatshap.cli.compare import run_compare, compute_switch_flips_poly, compare_block
+from shibahap.cli.compare import run_compare, compute_switch_flips_poly, compare_block
 
 
 def test_compare1(tmp_path):

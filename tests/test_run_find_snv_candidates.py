@@ -1,4 +1,4 @@
-from whatshap.cli.find_snv_candidates import run_find_snv_candidates
+from shibahap.cli.find_snv_candidates import run_find_snv_candidates
 
 
 def test_call(tmpdir):

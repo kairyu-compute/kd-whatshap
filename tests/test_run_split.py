@@ -2,8 +2,8 @@ from xopen import xopen
 import pytest
 import pysam
 
-from whatshap.cli.haplotag import run_haplotag
-from whatshap.cli.split import run_split
+from shibahap.cli.haplotag import run_haplotag
+from shibahap.cli.split import run_split
 
 
 def test_split_bam(tmp_path):

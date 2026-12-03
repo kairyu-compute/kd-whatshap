@@ -3,7 +3,7 @@ Test Read and ReadSet classes
 """
 
 from pytest import raises
-from whatshap.core import Read, ReadSet, Variant
+from shibahap.core import Read, ReadSet, Variant
 
 
 def test_read():

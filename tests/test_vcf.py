@@ -1,9 +1,9 @@
 import math
 
 from pytest import raises, approx, fixture
-from whatshap.core import PhredGenotypeLikelihoods, Genotype
-from whatshap.cli.phase import run_whatshap
-from whatshap.vcf import (
+from shibahap.core import PhredGenotypeLikelihoods, Genotype
+from shibahap.cli.phase import run_whatshap
+from shibahap.vcf import (
     VcfReader,
     MixedPhasingError,
     PloidyError,
@@ -12,7 +12,7 @@ from whatshap.vcf import (
     GenotypeLikelihoods,
     VcfIndexMissing,
 )
-from whatshap.testhelpers import (
+from shibahap.testhelpers import (
     canonic_index_to_biallelic_gt,
     canonic_index_list_to_biallelic_gt_list,
 )

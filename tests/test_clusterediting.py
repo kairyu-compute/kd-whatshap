@@ -1,13 +1,13 @@
 import itertools
 import math
 
-from whatshap.polyphase.solver import (
+from shibahap.polyphase.solver import (
     AlleleMatrix,
     ClusterEditingSolver,
     scoreReadset,
     TriangleSparseMatrix,
 )
-from whatshap.testhelpers import string_to_readset
+from shibahap.testhelpers import string_to_readset
 
 
 def test_similarities1():

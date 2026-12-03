@@ -1,6 +1,6 @@
 import io
 from pytest import raises
-from whatshap.pedigree import PedReader, Trio, ParseError
+from shibahap.pedigree import PedReader, Trio, ParseError
 
 
 class TestPedReader:

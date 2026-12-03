@@ -1,7 +1,7 @@
-from whatshap.core import Pedigree, PhredGenotypeLikelihoods, NumericSampleIds
+from shibahap.core import Pedigree, PhredGenotypeLikelihoods, NumericSampleIds
 
-from whatshap.pedigree import find_recombination, RecombinationEvent
-from whatshap.testhelpers import canonic_index_list_to_biallelic_gt_list
+from shibahap.pedigree import find_recombination, RecombinationEvent
+from shibahap.testhelpers import canonic_index_list_to_biallelic_gt_list
 
 
 def test_pedigree_no_gls():

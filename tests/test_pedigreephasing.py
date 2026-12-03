@@ -4,15 +4,15 @@ Test phasing of pedigrees (PedMEC algorithm)
 
 from collections import defaultdict
 from pytest import raises
-from whatshap.core import (
+from shibahap.core import (
     PedigreeDPTable,
     ReadSet,
     Pedigree,
     NumericSampleIds,
     PhredGenotypeLikelihoods,
 )
-from whatshap.pedigree import centimorgen_to_phred
-from whatshap.testhelpers import string_to_readset_pedigree, canonic_index_list_to_biallelic_gt_list
+from shibahap.pedigree import centimorgen_to_phred
+from shibahap.testhelpers import string_to_readset_pedigree, canonic_index_list_to_biallelic_gt_list
 
 
 def phase_pedigree(reads, recombcost, pedigree, distrust_genotypes=False, positions=None):

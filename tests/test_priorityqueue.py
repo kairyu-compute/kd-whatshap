@@ -1,4 +1,4 @@
-from whatshap.priorityqueue import PriorityQueue
+from shibahap.priorityqueue import PriorityQueue
 
 
 def test_queue():

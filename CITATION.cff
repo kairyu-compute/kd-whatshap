@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use ShibaHap, please cite the original WhatsHap publications listed below."
+title: "ShibaHap"
+version: 0.1.0rc1
+license: MIT
+repository-code: "https://github.com/kairyu-compute/shibahap"
+references:
+  - type: article
+    title: "Fast and accurate read-based phasing using WhatsHap"
+    authors:
+      - family-names: Martin
+        given-names: Marcel
+      - family-names: Patterson
+        given-names: Murray
+      - family-names: Garg
+        given-names: Shilpa
+      - family-names: Fischer
+        given-names: Sarah O.
+      - family-names: Pisanti
+        given-names: Nadia
+      - family-names: Klau
+        given-names: Gunnar W.
+      - family-names: Schöenhuth
+        given-names: Alexander
+      - family-names: Marschall
+        given-names: Tobias
+    year: 2016
+    journal: bioRxiv
+    doi: 10.1101/085050

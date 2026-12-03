@@ -3,7 +3,7 @@ Tests for 'whatshap stats'
 """
 
 from collections import namedtuple
-from whatshap.cli.stats import run_stats, unpack_chromosomes
+from shibahap.cli.stats import run_stats, unpack_chromosomes
 
 
 def test_stats1(tmp_path):

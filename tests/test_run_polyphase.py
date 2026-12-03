@@ -5,8 +5,8 @@ Integration tests that use the command-line entry point run_polyphase.
 import os
 
 from pytest import raises
-from whatshap.cli.polyphase import run_polyphase, CommandLineError
-from whatshap.vcf import VcfReader
+from shibahap.cli.polyphase import run_polyphase, CommandLineError
+from shibahap.vcf import VcfReader
 
 
 def test_polyphase_short_chr22(tmp_path):

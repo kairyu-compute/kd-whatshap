@@ -3,15 +3,24 @@ include doc/Makefile
 include doc/*.rst
 
 include tests/test*.py
+include tests/ci_shibahap_parity.py
 
-include whatshap/*.pyx
-include whatshap/*.pxd
-include whatshap/core.cpp
-include whatshap/priorityqueue.cpp
-include whatshap/align.cpp
-include whatshap/_variants.cpp
+include shibahap/*.pyx
+include shibahap/*.pxd
+include shibahap/*.py
+include shibahap/polyphase/*.pxd
+include shibahap/polyphase/*.pyx
+include shibahap/polyphase/*.py
 
 include src/*.h
 include src/hapchat/*.cpp
 include src/hapchat/*.h
 include src/polyphase/*.h
+
+include LICENSE
+include THIRD_PARTY_NOTICES.md
+include CITATION.cff
+include README.md
+include Cargo.toml
+include Cargo.lock
+recursive-include crates/shibahap-core Cargo.toml *.rs

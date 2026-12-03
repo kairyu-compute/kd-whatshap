@@ -1,5 +1,5 @@
-from whatshap.cli.polyphasegenetic import determine_pedigree
-from whatshap.vcf import VcfReader
+from shibahap.cli.polyphasegenetic import determine_pedigree
+from shibahap.vcf import VcfReader
 
 
 def test_read_parent_vcf():

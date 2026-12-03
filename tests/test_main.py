@@ -1,4 +1,4 @@
-from whatshap.__main__ import main
+from shibahap.__main__ import main
 
 import pytest
 

@@ -1,6 +1,6 @@
-from whatshap.polyphase import PolyphaseBlockResult, PhaseBreakpoint
-from whatshap.polyphase.solver import AlleleMatrix
-from whatshap.polyphase.reorder import (
+from shibahap.polyphase import PolyphaseBlockResult, PhaseBreakpoint
+from shibahap.polyphase.solver import AlleleMatrix
+from shibahap.polyphase.reorder import (
     find_subinstances,
     integrate_sub_results,
     find_breakpoints,
@@ -9,7 +9,7 @@ from whatshap.polyphase.reorder import (
     compute_phase_affiliation,
     get_optimal_assignments,
 )
-from whatshap.testhelpers import string_to_readset
+from shibahap.testhelpers import string_to_readset
 
 
 def get_instance1():

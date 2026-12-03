@@ -1,5 +1,5 @@
 from pytest import raises
-from whatshap.bam import (
+from shibahap.bam import (
     SampleBamReader,
     SampleNotFoundError,
     AlignmentFileNotIndexedError,

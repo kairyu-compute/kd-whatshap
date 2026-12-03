@@ -2,14 +2,14 @@
 Test Threading
 """
 
-from whatshap.core import Read, ReadSet
+from shibahap.core import Read, ReadSet
 
 # from collections import defaultdict
-from whatshap.polyphase.threading import get_allele_depths, select_clusters
-from whatshap.polyphase import get_coverage
-from whatshap.polyphase.solver import AlleleMatrix
+from shibahap.polyphase.threading import get_allele_depths, select_clusters
+from shibahap.polyphase import get_coverage
+from shibahap.polyphase.solver import AlleleMatrix
 
-# from whatshap.reorder import compute_cut_positions
+# from shibahap.reorder import compute_cut_positions
 
 
 def create_testinstance1():

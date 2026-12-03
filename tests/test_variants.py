@@ -1,5 +1,5 @@
 import pytest
-from whatshap.variants import AlignedRead, Read
+from shibahap.variants import AlignedRead, Read
 from hypothesis import given, strategies as st
 
 

@@ -1,5 +1,5 @@
-from whatshap.core import Read
-from whatshap.variants import ReadSetReader as Reader, AlignedRead
+from shibahap.core import Read
+from shibahap.variants import ReadSetReader as Reader, AlignedRead
 import pytest
 
 

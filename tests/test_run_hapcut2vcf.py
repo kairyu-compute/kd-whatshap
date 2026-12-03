@@ -1,4 +1,4 @@
-from whatshap.cli.hapcut2vcf import run_hapcut2vcf
+from shibahap.cli.hapcut2vcf import run_hapcut2vcf
 
 
 def test_hapcut2vcf(tmp_path):

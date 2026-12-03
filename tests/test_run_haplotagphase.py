@@ -2,10 +2,10 @@
 Tests for whatshap haplotagphase module
 """
 
-from whatshap.cli.haplotagphase import compute_votes, run_haplotagphase
-from whatshap.core import Read
+from shibahap.cli.haplotagphase import compute_votes, run_haplotagphase
+from shibahap.core import Read
 
-from whatshap.vcf import VcfReader
+from shibahap.vcf import VcfReader
 
 
 def test_haplotagphase(tmpdir):

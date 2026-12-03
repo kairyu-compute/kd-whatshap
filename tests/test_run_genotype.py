@@ -4,9 +4,9 @@ import math
 
 import pytest
 from pysam import VariantFile
-from whatshap.cli.genotype import run_genotype
-from whatshap.cli import CommandLineError
-from whatshap.vcf import VcfReader
+from shibahap.cli.genotype import run_genotype
+from shibahap.cli import CommandLineError
+from shibahap.vcf import VcfReader
 
 trio_bamfile = "tests/data/trio.pacbio.bam"
 trio_merged_bamfile = "tests/data/trio-merged-blocks.bam"

@@ -1,6 +1,6 @@
-from whatshap.cli.polyphasegenetic import PolyphaseGeneticParameter
-from whatshap.polyphase.variantselection import VariantInfo, compute_phasable_variants
-from whatshap.vcf import VcfReader
+from shibahap.cli.polyphasegenetic import PolyphaseGeneticParameter
+from shibahap.polyphase.variantselection import VariantInfo, compute_phasable_variants
+from shibahap.vcf import VcfReader
 
 
 def test_variantinfo_1():

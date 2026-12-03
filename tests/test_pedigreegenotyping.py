@@ -4,7 +4,7 @@ Test genotyping of pedigrees
 
 import math
 
-from whatshap.core import (
+from shibahap.core import (
     GenotypeDPTable,
     ReadSet,
     Pedigree,
@@ -12,7 +12,7 @@ from whatshap.core import (
     PhredGenotypeLikelihoods,
     Genotype,
 )
-from whatshap.testhelpers import (
+from shibahap.testhelpers import (
     string_to_readset_pedigree,
     canonic_index_list_to_biallelic_gt_list,
     likelihoods_equal,

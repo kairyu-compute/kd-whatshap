@@ -1,5 +1,5 @@
 import pytest
-from whatshap.pedigree import GeneticMapRecombinationCostComputer, ParseError
+from shibahap.pedigree import GeneticMapRecombinationCostComputer, ParseError
 
 
 def test_read_genetic_map(tmp_path):

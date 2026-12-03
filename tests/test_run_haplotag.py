@@ -4,8 +4,8 @@ import shutil
 import pysam
 import pytest
 
-from whatshap.cli.haplotag import run_haplotag, SupplementaryHaplotaggingStrategy
-from whatshap.cli import CommandLineError
+from shibahap.cli.haplotag import run_haplotag, SupplementaryHaplotaggingStrategy
+from shibahap.cli import CommandLineError
 import argparse
 
 
@@ -84,7 +84,7 @@ def test_haplotag_cli_parser(tmp_path):
     "--regions" option leads to an empty output
     :return:
     """
-    from whatshap.cli.haplotag import add_arguments as haplotag_add_arguments
+    from shibahap.cli.haplotag import add_arguments as haplotag_add_arguments
 
     outbam = tmp_path / "output.bam"
     parser = argparse.ArgumentParser(description="haplotag_test_parser", prog="whatshap_pytest")
@@ -133,7 +133,7 @@ def test_haplotag_cli_parser_supplementary_strategy_strategy_cli_flag(
     tmp_path,
     supplementary_strategy_cli_flag,
 ):
-    from whatshap.cli.haplotag import add_arguments as haplotag_add_arguments
+    from shibahap.cli.haplotag import add_arguments as haplotag_add_arguments
 
     parser = argparse.ArgumentParser()
     haplotag_add_arguments(parser)
@@ -158,7 +158,7 @@ def test_haplotag_cli_parser_supplementary_strategy_distance_cli_flag(
     tmp_path,
     supplementary_distance_cli_flag,
 ):
-    from whatshap.cli.haplotag import add_arguments as haplotag_add_arguments
+    from shibahap.cli.haplotag import add_arguments as haplotag_add_arguments
 
     parser = argparse.ArgumentParser()
     haplotag_add_arguments(parser)
@@ -186,7 +186,7 @@ def test_haplotag_cli_parser_supplementary_strategy_strands_cli_flag(
     tmp_path,
     supplementary_strands_cli_flag,
 ):
-    from whatshap.cli.haplotag import add_arguments as haplotag_add_arguments
+    from shibahap.cli.haplotag import add_arguments as haplotag_add_arguments
 
     parser = argparse.ArgumentParser()
     haplotag_add_arguments(parser)
@@ -204,7 +204,7 @@ def test_haplotag_cli_parser_supplementary_strategy_strands_cli_flag(
 
 
 def test_haplotag_cli_parser_supplementary_distance_threshold(tmp_path):
-    from whatshap.cli.haplotag import add_arguments as haplotag_add_arguments
+    from shibahap.cli.haplotag import add_arguments as haplotag_add_arguments
 
     outbam = tmp_path / "output.bam"
     parser = argparse.ArgumentParser()
@@ -235,7 +235,7 @@ def test_haplotag_cli_parser_supplementary_distance_threshold(tmp_path):
 
 
 def test_haplotag_cli_parser_supplementary_strand_match_requirement(tmp_path):
-    from whatshap.cli.haplotag import add_arguments as haplotag_add_arguments
+    from shibahap.cli.haplotag import add_arguments as haplotag_add_arguments
 
     outbam = tmp_path / "output.bam"
     parser = argparse.ArgumentParser()
@@ -1265,9 +1265,9 @@ def test_haplotag_run_twice(tmp_path):
         output=outbam2,
     )
 
-    # Check that there are two PG unique entries for whatshap
+    # Check that there are two PG unique entries for shibahap
     with pysam.AlignmentFile(outbam2) as f:
         pg_entries = f.header.get("PG")
-        whatshap_ids = [entry["ID"] for entry in pg_entries if entry["ID"].startswith("whatshap")]
+        whatshap_ids = [entry["ID"] for entry in pg_entries if entry["ID"].startswith("shibahap")]
         assert len(whatshap_ids) == 2
         assert len(set(whatshap_ids)) == 2

@@ -1,5 +1,5 @@
-from whatshap.polyphase.solver import AlleleMatrix
-from whatshap.testhelpers import string_to_readset
+from shibahap.polyphase.solver import AlleleMatrix
+from shibahap.testhelpers import string_to_readset
 
 
 def test_get_allele1():

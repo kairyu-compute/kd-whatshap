@@ -3,7 +3,7 @@ Tests for whatshap learn module
 
 """
 
-from whatshap.cli.learn import run_learn
+from shibahap.cli.learn import run_learn
 import filecmp
 
 

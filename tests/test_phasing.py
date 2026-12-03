@@ -1,5 +1,5 @@
 from pytest import fixture
-from whatshap.core import (
+from shibahap.core import (
     ReadSet,
     PedigreeDPTable,
     Pedigree,
@@ -7,7 +7,7 @@ from whatshap.core import (
     PhredGenotypeLikelihoods,
     HapChatCore,
 )
-from whatshap.testhelpers import (
+from shibahap.testhelpers import (
     string_to_readset,
     brute_force_phase,
     canonic_index_to_biallelic_gt,

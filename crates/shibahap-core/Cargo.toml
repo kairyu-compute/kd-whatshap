@@ -1,0 +1,22 @@
+[package]
+name = "shibahap-core"
+version = "0.2.0-rc.1"
+edition = "2021"
+license = "MIT"
+description = "Rust phasing, realignment, and haplotagging data plane for ShibaHap"
+publish = false
+
+[lib]
+name = "_rust_core"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+extension-module = ["dep:pyo3", "pyo3/extension-module"]
+disable-neon = []
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["abi3-py311"], optional = true }
+rayon = "1.12"
+libdeflater = "1.26"
+memchr = "2.7"

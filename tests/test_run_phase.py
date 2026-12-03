@@ -8,9 +8,9 @@ from collections import namedtuple
 from pytest import raises, fixture, mark
 import pysam
 
-from whatshap.cli.phase import run_whatshap
-from whatshap.cli import CommandLineError
-from whatshap.vcf import VcfReader, VariantCallPhase
+from shibahap.cli.phase import run_whatshap
+from shibahap.cli import CommandLineError
+from shibahap.vcf import VcfReader, VariantCallPhase
 
 
 trio_bamfile = "tests/data/trio.pacbio.bam"
@@ -58,7 +58,7 @@ def teardown_module():
 
 
 def test_run_phase_without_reference():
-    from whatshap.__main__ import main
+    from shibahap.__main__ import main
 
     with raises(SystemExit):
         main(["phase", "-o", "/dev/null", "tests/data/onevariant.vcf", "tests/data/oneread.bam"])

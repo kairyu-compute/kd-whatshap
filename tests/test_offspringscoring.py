@@ -1,13 +1,13 @@
 from scipy.special import binom as binom_coeff
 
-from whatshap.cli.polyphasegenetic import PolyphaseGeneticParameter
-from whatshap.polyphase.variantselection import compute_phasable_variants
-from whatshap.polyphase.offspringscoring import (
+from shibahap.cli.polyphasegenetic import PolyphaseGeneticParameter
+from shibahap.polyphase.variantselection import compute_phasable_variants
+from shibahap.polyphase.offspringscoring import (
     compute_gt_likelihood_priors,
     compute_gt_likelihoods,
     correct_variant_types,
 )
-from whatshap.vcf import VcfReader
+from shibahap.vcf import VcfReader
 
 
 def old_likelihood_prior_function(ploidy):
